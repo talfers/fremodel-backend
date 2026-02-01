@@ -1,7 +1,8 @@
 // functions/seedStripeProducts.js
 const { db } = require('./config/firebase');
 // const admin = require("firebase-admin");
-const stripe = require("stripe")("sk_test_51R6xI8GducpSUtl1aexmfrqQ4CntMShJY1fsRzRGg0FpBGQkuse6Udrj37e6nSA5q5pPoAxKKrz5phEaOY9mdjqL00tz0mI6A5");
+const config = require('../config');
+const stripe = require("stripe")(config.STRIPE_API_SECRET_KEY);
 const { collection, query, getDocs, updateDoc, doc, setDoc, getDoc } = require("firebase/firestore");
 
 // // Init Firebase Admin
